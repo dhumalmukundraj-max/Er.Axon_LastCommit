@@ -1,0 +1,45 @@
+appId: com.eraxon.desktop
+productName: Er.AXON
+copyright: Copyright © 2026 Er.AXON Team
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - dist-server/**/*
+  - node_modules/**/*
+  - package.json
+
+asar: true
+asarUnpack:
+  - dist-server/**/*
+  - node_modules/tesseract.js/**/*
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-${arch}.${ext}"
+  signAndEditExecutable: false
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Er.AXON
+
+portable:
+  artifactName: "${productName}-${version}-portable.${ext}"
+
+publish:
+  provider: generic
+  url: https://releases.eraxon.app/win/
